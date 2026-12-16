@@ -43,6 +43,10 @@ public class PlantinHuerto extends PedidosPlantas{
         }
         this.especie = especie;
     }
+    public String getEspecie(){
+        return especie;
+    }
+
     public String getTemporada() {
         return temporada;
     }
