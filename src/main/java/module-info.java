@@ -6,5 +6,7 @@ module cl.duoc.vivero {
 
 
     opens cl.duoc.vivero to javafx.fxml;
+    opens cl.duoc.vivero.controller to javafx.fxml;
+    opens cl.duoc.vivero.model to javafx.base;
     exports cl.duoc.vivero;
 }

@@ -104,4 +104,11 @@ public abstract class PedidosPlantas implements IValorizable {
         }
         this.comprador = comprador;
     }
+
+    public String getNombreComprador(){
+        return comprador.getNombre();
+    }
+    public double getValor(){
+        return calcularValor();
+    }
 }
