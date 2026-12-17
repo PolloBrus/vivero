@@ -121,7 +121,7 @@ public class FormularioController {
     private PedidosPlantas leerFormulario(){
         String tipo = cmbTipo.getValue();
         if (tipo == null){
-            mostrarError("Selecione un tipo");
+            mostrarError("Seleccione un tipo");
             return null;
         }
         String codigo = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim();
@@ -141,7 +141,7 @@ public class FormularioController {
         }
         String descripcion = txtDescripcion.getText() == null ? "" : txtDescripcion.getText().trim();
         if (descripcion.isEmpty()){
-            mostrarError("El descripcion no puede estar vacio");
+            mostrarError("La descripcion no puede estar vacia");
             return null;
         }
         int cantidad;
@@ -149,7 +149,7 @@ public class FormularioController {
             cantidad = Integer.parseInt(txtCantidad.getText().trim());
 
         }catch (NumberFormatException e){
-            mostrarError("El valor debe ser numerico");
+            mostrarError("La cantidad debe ser numerico");
             txtCantidad.requestFocus();
             return null;
         }
@@ -159,7 +159,7 @@ public class FormularioController {
             try {
                 diametro = Integer.parseInt(txtDiametro.getText().trim());
             }catch (NumberFormatException e){
-                mostrarError("El valor debe ser numerico");
+                mostrarError("El diametro debe ser numerico");
                 txtDiametro.requestFocus();
                 return null;
             }
@@ -172,7 +172,7 @@ public class FormularioController {
     }else  {
             String especie = cmbEspecie.getValue();
             if (especie == null){
-            mostrarError("Seleccione un especie");
+            mostrarError("Seleccione una especie");
             return null;
         }
             String temporada = cmbTemporada.getValue();
