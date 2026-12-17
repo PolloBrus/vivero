@@ -1,17 +1,19 @@
 package cl.duoc.vivero.controller;
-import cl.duoc.vivero.dao.PedidoDao;
-import cl.duoc.vivero.dao.PedidoDaoImpl;
 import cl.duoc.vivero.model.PedidosPlantas;
 import cl.duoc.vivero.dao.PersistenciaException;
+import cl.duoc.vivero.repository.PedidoRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +28,7 @@ public class PrincipalController {
     @FXML private TableColumn<PedidosPlantas,String> colEstado;
     @FXML private TableColumn<PedidosPlantas,Double> colValor;
 
-    private final PedidoDao pedidoDao = new PedidoDaoImpl();
+    private final PedidoRepository pedidoRepository = new PedidoRepository();
     private final ObservableList<PedidosPlantas> listaPedidos = FXCollections.observableArrayList();
     private List<PedidosPlantas> todosLosPedidos = new ArrayList<>();
 
@@ -44,7 +46,7 @@ public class PrincipalController {
     }
     private void cargarPedidos(){
         try {
-            todosLosPedidos = pedidoDao.listar();
+            todosLosPedidos = pedidoRepository.listar();
             filtrarPedidos();
             mostrarExito("Pedidos cargados: "+ todosLosPedidos.size());
 
@@ -64,6 +66,18 @@ public class PrincipalController {
 
     @FXML
     private void insertarPedido(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/vivero/view/formulario-view.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Nuevo Pedido");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            cargarPedidos();
+        }catch (IOException e){
+            mostrarError("No se pudo abrir el formulario");
+        }
 
     }
     @FXML
@@ -72,6 +86,23 @@ public class PrincipalController {
     }
     @FXML
     private void eliminarPedido(){
+        PedidosPlantas seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            mostrarError("Seleccione un pedido");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar Pedido");
+        confirmacion.setHeaderText("Desea eliminar el pedido" +seleccionado.getCodigo() + "?");
+        if (confirmacion.showAndWait().get() == ButtonType.OK){
+            try {
+                pedidoRepository.eliminar(seleccionado.getId());
+                cargarPedidos();
+                mostrarExito("Pedido eliminado");
+            }catch (PersistenciaException e){
+                mostrarError(e.getMessage());
+            }
+        }
 
     }
     private void mostrarError(String mensaje){

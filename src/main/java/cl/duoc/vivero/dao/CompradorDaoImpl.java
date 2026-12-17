@@ -26,5 +26,20 @@ public class CompradorDaoImpl implements CompradorDao {
         }
         return lista;
     }
+    @Override
+    public void insertar(Comprador comprador) {
+        String sql = "INSERT INTO comprador (codigo,nombre) VALUES (?,?)";
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setString(1,comprador.getCodigo());
+            ps.setString(2, comprador.getNombre());
+            int filas = ps.executeUpdate();
+                if (filas == 0){
+                throw  new PersistenciaException("No se puede insertar un comprador");
+            }
+        }catch (SQLException e){
+            throw new PersistenciaException("Error al insertar comprador" + e.getMessage());
+        }
+    }
 }
 
