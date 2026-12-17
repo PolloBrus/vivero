@@ -82,6 +82,25 @@ public class PrincipalController {
     }
     @FXML
     private void actualizarPedido(){
+        PedidosPlantas seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            mostrarError("Seleccione un pedido");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/vivero/view/formulario-view.fxml"));
+            Parent root = loader.load();
+            FormularioController controller = loader.getController();
+            controller.cargarPedido(seleccionado);
+            Stage stage = new Stage();
+            stage.setTitle("Editar Pedido");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            cargarPedidos();
+        }catch (IOException e){
+            mostrarError("No se pudo abrir el formulario");
+        }
 
     }
     @FXML
@@ -93,7 +112,7 @@ public class PrincipalController {
         }
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Eliminar Pedido");
-        confirmacion.setHeaderText("Desea eliminar el pedido" +seleccionado.getCodigo() + "?");
+        confirmacion.setHeaderText("Desea eliminar el pedido " +seleccionado.getCodigo() + "?");
         if (confirmacion.showAndWait().get() == ButtonType.OK){
             try {
                 pedidoRepository.eliminar(seleccionado.getId());

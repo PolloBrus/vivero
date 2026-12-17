@@ -191,7 +191,14 @@ public class FormularioController {
             if (pedido == null){
                 return;
             }
-            pedidoRepository.insertar(pedido);
+
+            if (pedidoEditando == null){
+                pedidoRepository.insertar(pedido);
+
+            }else {
+                pedido.setId(pedidoEditando.getId());
+                pedidoRepository.actualizar(pedido);
+            }
             cerrarVentana();
         }catch (IllegalArgumentException e){
             mostrarError(e.getMessage());
@@ -242,5 +249,3 @@ public class FormularioController {
         cmbTipo.setDisable(true);
     }
 }
-
-
