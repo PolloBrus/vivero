@@ -1,0 +1,26 @@
+.root{
+    -fx-background-color: #F1F8E9;
+}
+
+.button{
+    -fx-background-color: #2E7D32;
+    -fx-text-fill:white;
+}
+
+.button:hover{
+    -fx-background-color: #1B5E20;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler{
+    -fx-background-color: #2E7D32;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill:white;
+}
+
+.titled-pane > .title {
+    -fx-background-color: #A5D6A7;
+}
