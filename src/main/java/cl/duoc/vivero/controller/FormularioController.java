@@ -186,19 +186,30 @@ public class FormularioController {
 
     @FXML
     private void guardarPedido(){
-        try{
+        try {
             PedidosPlantas pedido = leerFormulario();
-            if (pedido == null){
+            if (pedido == null) {
                 return;
             }
 
-            if (pedidoEditando == null){
+            if (pedidoEditando == null) {
+                int cantidadPedidos = 0;
+                for (PedidosPlantas p : pedidoRepository.listar()) {
+                    if (p.getComprador().getId() == pedido.getComprador().getId()) {
+                        cantidadPedidos++;
+                    }
+                }
+                if (cantidadPedidos >= 5) {
+                    mostrarError("El comprador ya tiene 5 pedidos, no se pueden registrar mas");
+                    return;
+                }
                 pedidoRepository.insertar(pedido);
 
-            }else {
+            } else {
                 pedido.setId(pedidoEditando.getId());
                 pedidoRepository.actualizar(pedido);
             }
+
             cerrarVentana();
         }catch (IllegalArgumentException e){
             mostrarError(e.getMessage());
