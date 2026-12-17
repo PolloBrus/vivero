@@ -149,7 +149,7 @@ public class FormularioController {
             cantidad = Integer.parseInt(txtCantidad.getText().trim());
 
         }catch (NumberFormatException e){
-            mostrarError("La cantidad debe ser numerico");
+            mostrarError("La cantidad debe ser un numero entero");
             txtCantidad.requestFocus();
             return null;
         }
@@ -248,12 +248,14 @@ public class FormularioController {
         if(p instanceof PlantaInterior){
             PlantaInterior pi = (PlantaInterior) p;
             cmbTipo.setValue("Planta de Interior");
+            activarCamposSegunTipo(cmbTipo.getValue());
             txtDiametro.setText(String.valueOf(pi.getDiametroMaceta()));
             cmbLuz.setValue(pi.getLuzRequerida());
         }else if (p instanceof PlantinHuerto){
             PlantinHuerto ph = (PlantinHuerto) p;
             cmbTipo.setValue("Plantin de Huerto");
             cmbEspecie.setValue(ph.getEspecie());
+            activarCamposSegunTipo(cmbTipo.getValue());
             cmbTemporada.setValue(ph.getTemporada());
         }
         txtCodigo.setEditable(false);
